@@ -7,8 +7,9 @@
     @media(max-width:600px){.site-cookie-notice{left:10px;right:10px;bottom:10px;align-items:flex-start;gap:12px;padding:13px;font-size:12px}.site-cookie-notice button{padding:9px 13px}}
   `;
   document.head.appendChild(style);
+  var policyHref = /consent\\.html$/i.test(window.location.pathname) ? 'index.html#page-legal' : '#page-legal';
   var box=document.createElement('aside');box.className='site-cookie-notice';box.setAttribute('role','note');box.setAttribute('aria-label','Уведомление об использовании cookies');
-  box.innerHTML='<p>Используя сайт, вы соглашаетесь на обработку cookies и данных согласно <a href="#page-legal" class="site-cookie-policy">Политике конфиденциальности</a>.</p><button type="button">Понятно</button>';
+  box.innerHTML='<p>Используя сайт, вы соглашаетесь на обработку cookies и данных согласно <a href="'+policyHref+'" class="site-cookie-policy">Политике конфиденциальности</a>.</p><button type="button">Понятно</button>';
   document.body.appendChild(box);
   box.querySelector('.site-cookie-policy').addEventListener('click',function(e){
     if(typeof window.navigateTo==='function'){e.preventDefault();window.navigateTo('legal');}
